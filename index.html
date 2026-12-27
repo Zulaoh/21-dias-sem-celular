@@ -1,550 +1,142 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>21 dias sem celular — Douglas</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>21 dias sem celular</title>
 <meta name="description" content="Um diário de 21 dias pra voltar a mandar no celular: fé, treino em casa, foco e registro simples. Um dia por vez.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#F5F3EC;--surface:#FFFFFF;--ink:#252821;--moss:#596B4F;--deep:#303E32;--grey:#85847C;--line:#DFDED5;--serif:"DM Serif Display",Georgia,serif;--sans:"Manrope",-apple-system,"Segoe UI",sans-serif}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-img{display:block;max-width:100%}
-a{color:var(--deep)}
-:focus-visible{outline:2px solid var(--moss);outline-offset:3px}
-.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
-.label{font-size:11px;letter-spacing:.32em;text-transform:uppercase;font-weight:700;color:var(--moss)}
-/* hero */
-.hero{padding:56px 0 0}
-.hero-top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:16px}
-.hero-top .days{font-size:11px;letter-spacing:.32em;font-weight:700;color:var(--grey)}
-.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:end;padding:52px 0 64px}
-@media(max-width:820px){.hero-grid{grid-template-columns:1fr;gap:32px;padding:36px 0 44px}}
-h1{font-family:var(--serif);font-weight:400;font-size:clamp(52px,9vw,104px);line-height:.98;letter-spacing:-.01em}
-h1 em{font-style:italic;color:var(--deep)}
-.hero-sub{font-size:clamp(17px,2.4vw,20px);color:#4c4f47;max-width:460px;margin:26px 0 34px}
-.btn{display:inline-block;background:var(--deep);color:#F5F3EC;border:0;cursor:pointer;font:inherit;font-weight:700;font-size:15px;padding:16px 30px;border-radius:99px;text-decoration:none;transition:background .25s,transform .25s}
-.btn:hover{background:var(--moss);transform:translateY(-1px)}
-.hero-meta{margin-top:22px;font-size:13px;color:var(--grey)}
-figure.photo{position:relative;overflow:hidden;border-radius:4px}
-figure.photo img{width:100%;height:100%;object-fit:cover;filter:saturate(.88) contrast(.97) sepia(.08)}
-figure.photo::after{content:"";position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='.05'/%3E%3C/svg%3E");pointer-events:none}
-.hero figure{aspect-ratio:4/5}
-@media(max-width:820px){.hero figure{aspect-ratio:4/3}}
-figcaption{font-size:12px;color:var(--grey);margin-top:10px;letter-spacing:.04em}
-/* sections */
-section{padding:64px 0}
-.sec-head{display:flex;align-items:baseline;gap:18px;border-top:1px solid var(--line);padding-top:22px;margin-bottom:36px}
-.sec-num{font-family:var(--serif);font-style:italic;color:var(--moss);font-size:18px}
-.sec-head h2{font-family:var(--serif);font-weight:400;font-size:clamp(30px,5vw,44px);line-height:1.1}
-.sec-head p{margin-left:auto;color:var(--grey);font-size:14px;max-width:300px;text-align:right}
-@media(max-width:640px){.sec-head p{display:none}}
-/* frase */
-.frase{font-family:var(--serif);font-style:italic;font-size:clamp(24px,4.4vw,38px);line-height:1.3;color:var(--deep);max-width:760px}
-.frase small{display:block;font-family:var(--sans);font-style:normal;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--grey);margin-top:16px;font-weight:700}
-/* progresso resumo */
-.progress-row{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
-.progress-row .big{font-family:var(--serif);font-size:clamp(34px,6vw,54px)}
-.progress-row .big span{color:var(--moss)}
-.progress-row .side{color:var(--grey);font-size:14px}.progress-row .side b{color:var(--ink)}
-.bar{height:3px;background:var(--line);margin:20px 0 12px;overflow:hidden}
-.bar i{display:block;height:100%;width:0;background:var(--moss);transition:width .8s cubic-bezier(.22,1,.36,1)}
-.note{color:var(--grey);font-size:14px}
-/* grade dias */
-.grid{display:grid;grid-template-columns:repeat(7,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}
-@media(max-width:640px){.grid{grid-template-columns:repeat(3,1fr)}}
-.day-btn{appearance:none;background:transparent;border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);cursor:pointer;font-family:inherit;text-align:left;padding:16px 14px 14px;min-height:92px;display:flex;flex-direction:column;justify-content:space-between;transition:background .2s;color:var(--ink)}
-.day-btn:hover{background:var(--surface)}
-.day-btn .n{font-family:var(--serif);font-size:26px;line-height:1}
-.day-btn .t{font-size:11px;color:var(--grey);line-height:1.35;margin-top:8px}
-.day-btn .s{font-size:10px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:var(--grey);margin-top:8px}
-.day-btn.done .n{color:var(--moss)}
-.day-btn.done .s{color:var(--moss)}
-.day-btn.active{background:var(--surface);box-shadow:inset 0 0 0 1px var(--deep)}
-.day-btn.today .s{color:var(--deep)}
-/* dia */
-.day-layout{display:grid;grid-template-columns:1fr 340px;gap:56px}
-@media(max-width:860px){.day-layout{grid-template-columns:1fr;gap:36px}}
-.day-tag{font-size:11px;letter-spacing:.32em;text-transform:uppercase;font-weight:700;color:var(--moss)}
-.day-title{font-family:var(--serif);font-weight:400;font-size:clamp(38px,7vw,64px);line-height:1.05;margin:12px 0 6px}
-.badge{display:inline-block;font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:var(--grey);border:1px solid var(--line);border-radius:99px;padding:5px 12px}
-.badge.done{color:var(--moss);border-color:var(--moss)}
-.block{border-top:1px solid var(--line);padding:24px 0 4px;margin-top:24px}
-.block h4{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--moss);font-weight:700;margin-bottom:12px}
-.block p{font-size:17px;color:#3a3d36;max-width:620px}
-.ref{font-family:var(--serif);font-style:italic;font-size:20px;color:var(--deep)}
-.checks{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--line)}
-@media(max-width:560px){.checks{grid-template-columns:1fr}}
-.check{display:flex;align-items:center;gap:12px;padding:16px 4px;border-bottom:1px solid var(--line);cursor:pointer;font-size:15px;user-select:none;transition:color .2s}
-.check input{appearance:none;width:22px;height:22px;border:1.5px solid var(--grey);border-radius:50%;cursor:pointer;flex:none;position:relative;transition:.2s;background:transparent}
-.check input:checked{background:var(--moss);border-color:var(--moss)}
-.check input:checked::after{content:"";position:absolute;left:7px;top:3px;width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(42deg)}
-.check.on{color:var(--deep);font-weight:600}
-.fields{display:grid;grid-template-columns:1fr 1fr;gap:28px}
-@media(max-width:560px){.fields{grid-template-columns:1fr}}
-label.fl{display:block;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--grey);font-weight:700;margin-bottom:8px}
-input[type=text],input[type=number],textarea{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);color:var(--ink);padding:10px 2px;font:inherit;font-size:16px;outline:none;border-radius:0;transition:border-color .2s}
-input:focus,textarea:focus{border-bottom-color:var(--moss)}
-textarea{min-height:76px;resize:vertical;line-height:1.6}
-.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:36px;align-items:center}
-.btn-ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
-.btn-ghost:hover{background:var(--surface);border-color:var(--grey)}
-.btn.done{background:var(--moss)}
-.saved{color:var(--moss);font-size:13px;margin-top:14px;min-height:20px;font-weight:600}
-.day-aside figure{aspect-ratio:3/4}
-.day-aside .aside-note{margin-top:28px;border-top:1px solid var(--line);padding-top:18px;color:var(--grey);font-size:14px}
-@media(max-width:860px){.day-aside figure{aspect-ratio:16/10}}
-/* fotos interlúdio */
-.interlude{display:grid;grid-template-columns:1fr 1fr;gap:22px}
-@media(max-width:640px){.interlude{grid-template-columns:1fr}}
-.interlude figure{aspect-ratio:4/3}
-/* progresso painel */
-.stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}
-@media(max-width:640px){.stats{grid-template-columns:1fr 1fr}}
-.stat{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:26px 20px}
-.stat b{font-family:var(--serif);font-weight:400;font-size:clamp(34px,6vw,52px);display:block;line-height:1;color:var(--deep)}
-.stat span{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--grey);font-weight:700;display:block;margin-top:10px}
-.chart{display:flex;align-items:flex-end;gap:4px;height:130px;border-bottom:1px solid var(--line);margin-top:10px;padding-top:10px}
-.chart .col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%}
-.chart i{display:block;background:var(--moss);opacity:.75;min-height:2px;transition:height .6s cubic-bezier(.22,1,.36,1)}
-.chart .col.empty i{background:var(--line);opacity:1}
-.chart-x{display:flex;gap:4px;margin-top:8px}
-.chart-x span{flex:1;text-align:center;font-size:10px;color:var(--grey)}
-.review{display:none}.review.show{display:block}
-.reflect{font-family:var(--serif);font-style:italic;font-size:clamp(21px,3.6vw,29px);line-height:1.45;color:var(--deep);max-width:720px;margin-top:36px}
-.celebrate{display:none;margin-top:28px;border:1px solid var(--moss);padding:26px;background:var(--surface)}
-.celebrate.show{display:block}
-.celebrate h3{font-family:var(--serif);font-weight:400;font-size:30px;margin-bottom:8px}
-/* footer */
-footer{border-top:1px solid var(--line);padding:48px 0 110px;margin-top:20px}
-.foot{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;color:var(--grey);font-size:14px}
-.foot .brand{font-family:var(--serif);font-size:26px;color:var(--ink)}
-.foot a{color:var(--deep);text-decoration:none;border-bottom:1px solid var(--line)}
-.foot a:hover{border-bottom-color:var(--moss)}
-/* nav inferior mobile */
-.bottomnav{display:none}
-@media(max-width:720px){
-  .bottomnav{display:flex;position:fixed;left:0;right:0;bottom:0;background:rgba(245,243,236,.94);backdrop-filter:blur(8px);border-top:1px solid var(--line);z-index:50}
-  .bottomnav a{flex:1;text-align:center;padding:14px 4px calc(14px + env(safe-area-inset-bottom));font-size:11px;letter-spacing:.22em;text-transform:uppercase;font-weight:700;color:var(--grey);text-decoration:none}
-  .bottomnav a:hover{color:var(--deep)}
-}
-/* animações */
-.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s cubic-bezier(.22,1,.36,1)}
-.reveal.in{opacity:1;transform:none}
-.hero .reveal{transition-delay:var(--d,0s)}
-@media(prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  *,*::before,*::after{transition:none!important;animation:none!important}
-  .reveal{opacity:1;transform:none}
-}
-</style>
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="estilo.css">
 </head>
 <body>
+<a class="pular" href="#dia">Pular para o dia</a>
 
-<header class="hero wrap" id="inicio">
-  <div class="hero-top reveal in">
-    <span class="label">Fé / Treino / Foco</span>
-    <span class="days">21 DIAS</span>
-  </div>
-  <div class="hero-grid">
-    <div>
-      <h1 class="reveal" style="--d:.05s">21 dias<br><em>sem celular.</em></h1>
-      <p class="hero-sub reveal" style="--d:.15s">Não é largar o celular pra sempre. Como usar: toque em um dia abaixo, marque as tarefas e conclua o dia; o progresso fica salvo neste navegador (limpar os dados do navegador apaga o progresso). É voltar a mandar nele — um dia por vez.</p>
-      <a class="btn reveal" style="--d:.25s" href="#dia" id="btnStart">Começar minha jornada</a>
-      <p class="hero-meta reveal" style="--d:.35s">Um diário, não uma lista de tarefas. Teus registros ficam só neste navegador.</p>
-    </div>
-    <div class="reveal" style="--d:.2s">
-      <figure class="photo">
-        <img src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?auto=format&fit=crop&w=1100&q=80" alt="Estantes de livros em luz natural, clima de leitura e silêncio" loading="eager">
-      </figure>
-      <figcaption>Foto: Unsplash. O plano é simples — o difícil é repetir.</figcaption>
-    </div>
-  </div>
+<header class="folha topo">
+  <p class="marca">21 dias sem celular.</p>
+  <button type="button" id="tema" class="icone" aria-label="Alternar tema claro e escuro"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg></button>
 </header>
 
-<main class="wrap">
-
-  <section aria-label="Frase do dia" style="padding-top:8px">
-    <p class="frase reveal" id="fraseDia">—<small>Frase do dia</small></p>
-  </section>
-
-  <section id="progresso-resumo" aria-label="Progresso" style="padding-top:0">
-    <div class="sec-head reveal"><span class="sec-num">01</span><h2>Onde tu está</h2><p>Sem número inventado: só o que tu marcou aqui.</p></div>
-    <div class="progress-row reveal">
-      <div class="big">Dia <span id="diaAtual">1</span> de 21</div>
-      <div class="side">Sequência: <b id="streak">0 dias</b> · Concluídos: <b id="totalDone">0/21</b></div>
-    </div>
-    <div class="bar reveal"><i id="barFill"></i></div>
-    <p class="note reveal" id="progressNote">Começa hoje. Sem pressa, sem perfeição — só não pula o dia.</p>
-  </section>
-
-  <section id="dias" aria-label="Os 21 dias" style="padding-top:0">
-    <div class="sec-head reveal"><span class="sec-num">02</span><h2>O diário</h2><p>Vinte e um dias, um de cada vez. Toca num dia pra abrir.</p></div>
-    <div class="grid reveal" id="grid"></div>
-  </section>
-
-  <section id="dia" aria-label="Dia selecionado" style="padding-top:0">
-    <div class="sec-head reveal"><span class="sec-num">03</span><h2>Hoje, no papel</h2><p>Palavra, missão, treino e o registro honesto do dia.</p></div>
-    <div class="day-layout">
-      <div class="reveal">
-        <div class="day-tag" id="dayTag">Dia 1 de 21</div>
-        <h3 class="day-title" id="dayTitle">—</h3>
-        <span class="badge" id="dayBadge">Em aberto</span>
-
-        <div class="block">
-          <h4>Palavra do dia</h4>
-          <p class="ref" id="dayRef">—</p>
-          <p id="dayReflexao" style="margin-top:10px">—</p>
-        </div>
-        <div class="block">
-          <h4>Missão sem celular</h4>
-          <p id="dayMissao">—</p>
-        </div>
-        <div class="block">
-          <h4>Treino em casa</h4>
-          <p id="dayTreino">—</p>
-        </div>
-        <div class="block">
-          <h4>Check do dia</h4>
-          <div class="checks" id="checks">
-            <label class="check"><input type="checkbox" data-k="orei"> Orei / li a Palavra</label>
-            <label class="check"><input type="checkbox" data-k="treinei"> Treinei</label>
-            <label class="check"><input type="checkbox" data-k="missao"> Missão feita</label>
-            <label class="check"><input type="checkbox" data-k="gasto"> Registrei o gasto</label>
-          </div>
-        </div>
-        <div class="block">
-          <div class="fields">
-            <div>
-              <label class="fl" for="tempoTela">Tempo de tela hoje</label>
-              <input type="text" id="tempoTela" placeholder="Ex.: 2h30" autocomplete="off">
-            </div>
-            <div>
-              <label class="fl" for="gastoValor">Gasto do dia (R$)</label>
-              <input type="number" id="gastoValor" min="0" step="0.01" placeholder="0,00" inputmode="decimal">
-            </div>
-          </div>
-          <div style="margin-top:26px">
-            <label class="fl" for="nota">Observações do dia</label>
-            <textarea id="nota" placeholder="Como foi? O que pesou, o que melhorou... escreve curto, do teu jeito."></textarea>
-          </div>
-        </div>
-        <div class="actions">
-          <button class="btn" id="btnDone" type="button">Marcar dia concluído</button>
-          <button class="btn btn-ghost" id="btnPrev" type="button">← Anterior</button>
-          <button class="btn btn-ghost" id="btnNext" type="button">Próximo →</button>
-        </div>
-        <p class="saved" id="savedMsg" aria-live="polite"></p>
-      </div>
-      <aside class="day-aside reveal">
-        <figure class="photo">
-          <img src="https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=800&q=80" alt="Caderno aberto com anotações à mão sobre mesa de madeira" loading="lazy">
-        </figure>
-        <figcaption>Foto: Unsplash.</figcaption>
-        <p class="aside-note">Escrever duas linhas por dia vale mais que lembrar de cabeça. Daqui a 21 dias, tu lê e enxerga o caminho.</p>
-      </aside>
-    </div>
-  </section>
-
-  <section aria-label="Fotografias" style="padding-top:0">
-    <div class="interlude">
-      <figure class="photo reveal">
-        <img src="https://images.unsplash.com/photo-1476480862126-209bfaa8edc8?auto=format&fit=crop&w=1000&q=80" alt="Pessoa correndo ao nascer do sol em estrada aberta" loading="lazy">
-      </figure>
-      <figure class="photo reveal">
-        <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1000&q=80" alt="Floresta alta com luz atravessando as árvores" loading="lazy">
-      </figure>
-    </div>
-    <figcaption>Fotos: Unsplash. Corpo em movimento, cabeça longe da tela.</figcaption>
-  </section>
-
-  <section class="review" id="review" aria-label="Progresso e revisão" style="padding-top:0">
-    <div class="sec-head reveal"><span class="sec-num">04</span><h2>Progresso</h2><p>O que os teus próprios registros contam.</p></div>
-    <div class="stats reveal">
-      <div class="stat"><b id="rDias">0</b><span>Dias concluídos</span></div>
-      <div class="stat"><b id="rStreak">0</b><span>Maior sequência</span></div>
-      <div class="stat"><b id="rChecks">0</b><span>Checks feitos</span></div>
-      <div class="stat"><b id="rOracao">0</b><span>Dias de oração</span></div>
-      <div class="stat"><b id="rTreino">0</b><span>Dias de treino</span></div>
-      <div class="stat"><b id="rGasto">R$ 0</b><span>Gasto registrado</span></div>
-    </div>
-
-    <div class="block reveal" style="margin-top:44px">
-      <h4>Tempo de tela por dia</h4>
-      <div class="chart" id="chart" role="img" aria-label="Gráfico de barras do tempo de tela registrado em cada dia"></div>
-      <div class="chart-x" id="chartX"></div>
-      <p class="note" id="chartNote" style="margin-top:12px"></p>
-    </div>
-
-    <p class="reflect reveal" id="reviewText"></p>
-
-    <div class="celebrate" id="celebrate">
-      <h3>21 de 21.</h3>
-      <p>Tu terminou o que começou. Não precisa ser perfeito daqui pra frente — mantém as regras que funcionaram pra ti e, se escorregar um dia, volta no outro. É assim que vira estilo de vida.</p>
-    </div>
-
-    <div class="actions reveal">
-      <button class="btn btn-ghost" id="btnReset" type="button">Recomeçar do zero</button>
-    </div>
-  </section>
-
-  <section aria-label="Fotografia final" style="padding-top:0">
-    <figure class="photo reveal" style="aspect-ratio:21/9">
-      <img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=1400&q=80" alt="Pessoa em silêncio diante do pôr do sol, longe de telas" loading="lazy">
-    </figure>
-    <figcaption>Foto: Unsplash. Menos tela, mais céu.</figcaption>
-  </section>
-
-</main>
-
-<footer>
-  <div class="wrap foot">
-    <div>
-      <div class="brand">21 dias sem celular.</div>
-      <p style="margin-top:8px">Feito pelo Douglas · Maringá/PR<br>Teus dados ficam salvos só neste navegador.</p>
-    </div>
-    <div>
-      <p><a href="https://instagram.com/amiielx" target="_blank" rel="noopener">Instagram @amiielx</a></p>
-      <p style="margin-top:8px"><a href="https://github.com/Zulaoh" target="_blank" rel="noopener">github.com/Zulaoh</a></p>
-      <p style="margin-top:8px"><a href="https://pay.cakto.com.br/3a8rr67_1541542" target="_blank" rel="noopener">Planner completo em PDF</a></p>
-    </div>
+<section class="folha abertura" id="inicio">
+  <div>
+    <h1>21 dias sem celular</h1>
+    <p>Não é largar o celular pra sempre. É voltar a mandar nele, um dia por vez.</p>
+    <button type="button" id="comecar" class="botao">Começar minha jornada</button>
   </div>
-</footer>
+  <img src="fotos/livros.webp" width="1100" height="880" alt="Estantes de livros em luz natural" fetchpriority="high">
+</section>
 
-<nav class="bottomnav" aria-label="Navegação">
-  <a href="#inicio">Início</a>
-  <a href="#dias">Dias</a>
-  <a href="#review">Progresso</a>
+<nav class="trilha" aria-label="Os 21 dias">
+  <div class="folha"><ol id="trilha"></ol><p id="placar"></p></div>
 </nav>
 
-<script>
-const DIAS = [
- {t:"Começa simples", ref:"Salmos 90:12", r:"Pedir a Deus pra ensinar a contar os dias é admitir que tempo é vida — e vida não se rola no feed.", m:"Deixa o celular em outro cômodo por 30 minutos depois de acordar. Café, oração e banho primeiro, tela depois.", tr:"10 flexões (ou na parede), 15 agachamentos, 20s de prancha. 2 voltas, sem pressa."},
- {t:"Notificação não manda", ref:"Provérbios 4:23", r:"Guardar o coração passa por guardar a atenção. Nem todo aviso merece entrar.", m:"Desliga notificação de rede social e deixa só ligação e mensagem importante. O resto tu abre quando quiser.", tr:"Caminhada de 15 minutos no bairro, sem fone se der. Só olhar em volta."},
- {t:"Mesa sem tela", ref:"Eclesiastes 3:1", r:"Tem tempo pra tudo — inclusive pra comer olhando pra comida e pra quem tá do lado.", m:"Todas as refeições de hoje sem celular na mesa. Deixa ele longe, virado pra baixo.", tr:"3 séries de 12 agachamentos + 10 flexões inclinadas no sofá ou na cama."},
- {t:"Antes do outro, este", ref:"Salmos 5:3", r:"A primeira voz do dia molda o resto dele. Que seja a de Deus, não a do algoritmo.", m:"Abre a Bíblia (ou este app) antes de qualquer rede social. 10 minutos de leitura e oração.", tr:"Mobilidade: pescoço, ombros, quadril e tornozelo, 1 minuto cada. Corpo solto, cabeça solta."},
- {t:"Uma hora tua", ref:"Isaías 40:31", r:"Esperar no Senhor renova a força — e força também se constrói desligando um pouco.", m:"Escolhe 1 hora do dia sem celular nenhum. Usa pra treinar, ler, arrumar algo ou só ficar quieto.", tr:"Treino completo leve: flexão, agachamento, remada com mochila e prancha. 3 voltas de 10."},
- {t:"Limpa a tela inicial", ref:"Mateus 6:22-23", r:"O olho é a lâmpada do corpo. O que tu vê primeiro toda hora, tu acaba seguindo.", m:"Tira da tela inicial os apps que mais te prendem. Deixa só o essencial. O resto, busca pelo nome quando precisar.", tr:"20 minutos de caminhada ou corrida leve. Se chover, sobe e desce escada ou marcha no lugar."},
- {t:"Descanso de verdade", ref:"Êxodo 20:8-10", r:"Descansar não é rolar vídeo até cansar mais. É parar de verdade, sem culpa.", m:"Meio período de hoje sem rede social. Se der, celular no modo avião por 2 horas.", tr:"Alongamento geral de 10 minutos + respiração lenta. Hoje é leve de propósito."},
- {t:"Semana 2: sobe o nível", ref:"Josué 1:9", r:"Coragem aqui é constância: fazer o simples de novo, mesmo sem vontade.", m:"Celular fora do quarto na hora de dormir. Despertador pode ser o relógio ou o celular longe da cama.", tr:"4 voltas: 12 flexões, 15 agachamentos, 30s prancha. Descansa 1 minuto entre voltas."},
- {t:"Foco em uma coisa", ref:"Filipenses 3:13-14", r:"Esquecer o que ficou pra trás e avançar pra uma meta só já limpa metade da cabeça.", m:"Escolhe UMA tarefa importante e faz 45 minutos nela sem tocar no celular. Timer ligado, tela longe.", tr:"Barra ou remada com mochila: 4 séries até perto do limite, com forma boa."},
- {t:"Gente de verdade", ref:"Hebreus 10:24-25", r:"Fé também se vive junto. Mensagem não substitui presença.", m:"Conversa com alguém pessoalmente ou liga (voz, não texto) pra alguém da família ou amigo. Sem tela no meio.", tr:"Caminhada de 25 minutos. Se der, chama alguém junto."},
- {t:"Dinheiro na luz", ref:"Lucas 14:28", r:"Sentar e calcular antes de gastar evita metade do arrependimento depois.", m:"Anota tudo que gastou nos últimos dias, sem julgar. E hoje: nada de comprar por impulso vendo anúncio.", tr:"Treino de perna: agachamento, avanço alternado e panturrilha. 3 séries de 12 cada."},
- {t:"Tédio também ensina", ref:"Salmos 46:10", r:"Ficar quieto diante de Deus é o oposto de preencher cada silêncio com tela.", m:"Fila, ônibus, espera: hoje não pega o celular nesses momentos. Olha em volta, pensa, ora em silêncio.", tr:"Core: prancha, abdominal curto e elevação de perna. 3 voltas de 30s cada."},
- {t:"Conteúdo que constrói", ref:"Colossenses 3:2", r:"Pensar nas coisas do alto também é escolher o que entra pela tela.", m:"Segue 3 contas que te edificam e silencia ou deixa de seguir 3 que só te prendem e não somam nada.", tr:"Flexões com pausa embaixo: 5 séries de 6 a 10, devagar e controlado."},
- {t:"Meio do caminho", ref:"Gálatas 6:9", r:"Não cansar de fazer o bem — inclusive o bem que tu tá fazendo por ti mesmo.", m:"Revisa teu tempo de tela da semana no aparelho e anota aqui. Meta de hoje: 30 minutos a menos que ontem.", tr:"Treino livre de 20 minutos com o que tu gosta: barra, flexão, caminhada. O importante é mexer."},
- {t:"Semana 3: manda tu", ref:"1 Coríntios 6:12", r:"Tudo é permitido, mas nem tudo convém — e nada deveria te dominar, nem o celular.", m:"Um dia inteiro só com o essencial: ligação, mensagem importante, banco, mapa. Rede social, zero.", tr:"5 voltas curtas: 10 flexões, 12 agachamentos, 20 polichinelos. Ritmo firme."},
- {t:"Manhã de rei", ref:"Provérbios 16:3", r:"Entregar os planos a Deus de manhã muda o peso do dia inteiro.", m:"Acorda, ora, treina ou caminha e só depois abre o celular. Registra quanto tempo aguentou.", tr:"Caminhada rápida de 20 minutos logo cedo, se der. Luz do dia na cara ajuda o sono à noite."},
- {t:"Cria, não só consome", ref:"Gênesis 1:27", r:"Tu foi feito à imagem de um Deus criador. Criar algo teu vale mais que consumir o dos outros.", m:"30 minutos criando: escrever, desenhar, editar um vídeo, montar algo. Celular só como ferramenta, não como distração.", tr:"Treino de empurrar e puxar: flexão + remada com mochila, 4 séries de 10 cada."},
- {t:"Noite sem rolagem", ref:"Salmos 4:8", r:"Deitar em paz é mais fácil quando a última coisa do dia não é notícia ruim e vídeo aleatório.", m:"1 hora antes de dormir: celular carregando longe da cama. Banho, oração, leitura curta e cama.", tr:"Alongamento e mobilidade de 12 minutos. Prepara o corpo pra dormir bem."},
- {t:"Quase lá", ref:"2 Timóteo 4:7", r:"Combater o bom combate é terminar o que começou, mesmo quando a empolgação já passou.", m:"Repete a missão que foi mais difícil pra ti nesses dias. Agora tu já sabe que consegue.", tr:"Teste simples: quantas flexões seguidas tu faz hoje? Anota na nota do dia e compara com o dia 1."},
- {t:"Prepara o depois", ref:"Provérbios 21:5", r:"Plano bom evita recaída boba. Decide hoje como vai ser tua rotina com o celular daqui pra frente.", m:"Escreve na nota do dia 3 regras tuas pra continuar (ex.: sem celular na mesa, manhã sem rede social).", tr:"Treino completo leve de 25 minutos, no teu ritmo. Sem se destruir."},
- {t:"Dia 21: tu no comando", ref:"Josué 24:15", r:"Escolher a quem servir também aparece nas escolhas pequenas de cada dia. Hoje tu escolhe de novo.", m:"Dia de revisão: lê tuas notas dos 21 dias, agradece a Deus e decide o próximo passo. Celular só no essencial.", tr:"O treino que tu mais gostou do plano inteiro. Fecha com chave de ouro, sem exagero."}
-];
+<main class="folha">
+  <section class="dia" id="dia" aria-labelledby="titulo">
+    <div class="leitura">
+      <p id="numero" class="fraco">Dia 1 de 21</p>
+      <h2 id="titulo" tabindex="-1"></h2>
+      <h3>Palavra do dia</h3>
+      <p id="ref" class="ref"></p>
+      <p id="reflexao"></p>
+      <h3>Missão sem celular</h3>
+      <p id="missao"></p>
+      <h3>Treino em casa</h3>
+      <p id="treino"></p>
+    </div>
+    <form class="registro" onsubmit="return false">
+      <fieldset id="checks">
+        <legend>Check do dia</legend>
+        <label><input type="checkbox" data-k="orei"> Orei ou li a Palavra</label>
+        <label><input type="checkbox" data-k="treinei"> Treinei</label>
+        <label><input type="checkbox" data-k="missao"> Missão feita</label>
+        <label><input type="checkbox" data-k="gasto"> Registrei o gasto</label>
+      </fieldset>
+      <div class="campos">
+        <label for="tempo">Tempo de tela hoje<input type="text" id="tempo" placeholder="Ex.: 2h30" autocomplete="off" aria-describedby="tempo-ajuda"></label>
+        <label for="valor">Gasto do dia (R$)<input type="number" id="valor" min="0" step="0.01" placeholder="0,00" inputmode="decimal"></label>
+        <p id="tempo-ajuda" class="fraco"></p>
+      </div>
+      <label for="nota">Observações do dia<textarea id="nota" rows="4" placeholder="Como foi? O que pesou, o que melhorou. Escreve curto, do teu jeito."></textarea></label>
+      <div class="acoes">
+        <button type="button" id="concluir" class="botao">Concluir o dia</button>
+        <button type="button" id="voltar" class="botao vazado">Anterior</button>
+        <button type="button" id="avancar" class="botao vazado">Próximo</button>
+      </div>
+    </form>
+  </section>
 
-const FRASES = [
- "Menos tela. Mais vida.",
- "Tu não precisa largar o celular. Precisa voltar a mandar nele.",
- "Toda manhã é uma batalha — e dá pra vencer a primeira.",
- "Descansar não é rolar vídeo.",
- "Abre este antes do outro.",
- "O celular pode esperar. Tua vida, não.",
- "Um dia de cada vez já é vitória."
-];
+  <blockquote id="frase" class="frase"></blockquote>
 
-const KEY = "21dias-sem-celular-v1";
-let state = load();
-let selected = state.current || 1;
+  <section id="caminho" aria-labelledby="caminho-titulo">
+    <h2 id="caminho-titulo">O caminho</h2>
+    <div id="semanas" class="semanas"></div>
+  </section>
 
-function load(){
-  try{ return JSON.parse(localStorage.getItem(KEY)) || {days:{}, current:1}; }
-  catch(e){ return {days:{}, current:1}; }
-}
-function save(msg){
-  localStorage.setItem(KEY, JSON.stringify(state));
-  if(msg){ const el=document.getElementById('savedMsg'); el.textContent=msg;
-    clearTimeout(save._t); save._t=setTimeout(()=>el.textContent="",2400); }
-}
-function dayData(n){
-  if(!state.days[n]) state.days[n]={orei:false,treinei:false,missao:false,gasto:false,tempo:"",valor:"",nota:"",done:false};
-  return state.days[n];
-}
-function doneCount(){ return DIAS.filter((_,i)=>dayData(i+1).done).length; }
-function streak(){
-  let last=0; for(let n=1;n<=21;n++) if(dayData(n).done) last=n;
-  let cur=0; for(let n=last;n>=1;n--){ if(dayData(n).done) cur++; else break; }
-  return cur;
-}
-function bestStreak(){
-  let best=0,cur=0;
-  for(let n=1;n<=21;n++){ cur = dayData(n).done ? cur+1 : 0; best=Math.max(best,cur); }
-  return best;
-}
-function firstOpen(){ for(let n=1;n<=21;n++) if(!dayData(n).done) return n; return 21; }
-function parseTempo(s){
-  if(!s) return null;
-  s=String(s).toLowerCase().replace(',','.');
-  let m=s.match(/(\d+(?:\.\d+)?)\s*h(?:\s*(\d+))?/);
-  if(m) return parseFloat(m[1])*60 + (m[2]?parseInt(m[2],10):0);
-  m=s.match(/(\d+)\s*(?:min|m)\b/);
-  if(m) return parseInt(m[1],10);
-  m=s.match(/^(\d+(?:\.\d+)?)$/);
-  if(m){ const v=parseFloat(m[1]); return v<=12 ? v*60 : v; }
-  return null;
-}
-function fmtTempo(min){
-  if(min==null) return "";
-  const h=Math.floor(min/60), m=Math.round(min%60);
-  return h ? h+"h"+(m?String(m).padStart(2,'0'):"") : m+"min";
-}
+  <section id="progresso" aria-labelledby="progresso-titulo">
+    <h2 id="progresso-titulo">O que os teus registros contam</h2>
+    <dl class="fatos">
+      <div><dt>Dias concluídos</dt><dd id="fato-dias">0</dd></div>
+      <div><dt>Maior sequência</dt><dd id="fato-melhor">0</dd></div>
+      <div><dt>Tela por dia, em média</dt><dd id="fato-tela">sem registro</dd></div>
+      <div><dt>Gasto anotado</dt><dd id="fato-gasto">R$ 0,00</dd></div>
+    </dl>
+    <div class="paineis">
+      <div>
+        <h3>Hábitos</h3>
+        <table class="quadro"><caption class="so-leitor">Hábitos marcados em cada um dos 21 dias, com o total no fim</caption><colgroup><col class="nome"><col span="21"><col class="total"></colgroup><tbody id="quadro"></tbody></table>
+        <p class="escala" aria-hidden="true"><span>1</span><span>8</span><span>15</span></p>
+      </div>
+      <div>
+        <h3>Tempo de tela</h3>
+        <div id="grafico" class="grafico">
+          <span id="teto" class="fraco"></span>
+          <div id="barras" class="barras" role="img"></div>
+          <b id="media" class="media" aria-hidden="true"></b>
+        </div>
+        <p id="leitura"></p>
+      </div>
+    </div>
+    <div id="fim" class="fim" hidden>
+      <h3>21 de 21.</h3>
+      <p>Tu terminou o que começou. Não precisa ser perfeito daqui pra frente. Mantém as regras que funcionaram pra ti e, se escorregar um dia, volta no outro. É assim que vira estilo de vida.</p>
+    </div>
+  </section>
 
-function render(){
-  const done = doneCount();
-  const atual = firstOpen();
-  document.getElementById('diaAtual').textContent = done===21 ? 21 : atual;
-  document.getElementById('totalDone').textContent = done + "/21";
-  const st = streak();
-  document.getElementById('streak').textContent = st + (st===1 ? " dia" : " dias");
-  requestAnimationFrame(()=>{ document.getElementById('barFill').style.width = (done/21*100) + "%"; });
-  document.getElementById('progressNote').textContent =
-    done===0 ? "Começa hoje. Sem pressa, sem perfeição — só não pula o dia." :
-    done===21 ? "21 de 21. Tu terminou — agora é manter o que aprendeu." :
-    done>=14 ? "Reta final. O difícil já passou, agora é constância." :
-    done>=7 ? "Uma semana já foi. Teu corpo e tua cabeça já sentiram a diferença." :
-    "Boa. Cada dia marcado aqui é um dia que o celular não mandou em ti.";
+  <section id="registros" class="guardar" aria-labelledby="registros-titulo">
+    <div>
+      <h2 id="registros-titulo">Teus registros são teus</h2>
+      <p>Ficam só neste navegador. Limpar os dados dele apaga o diário, então exporta uma cópia de vez em quando. O mesmo arquivo leva tudo pra outro aparelho.</p>
+      <div class="acoes">
+        <button type="button" id="exportar" class="botao">Exportar</button>
+        <button type="button" id="importar" class="botao vazado">Importar</button>
+        <button type="button" id="recomecar" class="link">Recomeçar do zero</button>
+      </div>
+      <input type="file" id="arquivo" accept="application/json,.json" hidden>
+    </div>
+    <img src="fotos/caderno.webp" width="900" height="600" alt="Caderno aberto com anotações à mão sobre mesa de madeira" loading="lazy">
+  </section>
+</main>
 
-  const diaDoAno = Math.floor((Date.now() - new Date(new Date().getFullYear(),0,0)) / 864e5);
-  document.getElementById('fraseDia').firstChild.textContent = "“" + FRASES[diaDoAno % FRASES.length] + "”";
+<footer class="folha rodape">
+  <p>Feito pelo Douglas, em Maringá, PR. Fotos: Unsplash.</p>
+  <a href="https://pay.cakto.com.br/3a8rr67_1541542" target="_blank" rel="noopener">Planner completo em PDF</a>
+  <a href="https://instagram.com/amiielx" target="_blank" rel="noopener">Instagram</a>
+  <a href="https://github.com/Zulaoh/21-dias-sem-celular" target="_blank" rel="noopener">Código no GitHub</a>
+</footer>
 
-  const grid = document.getElementById('grid');
-  grid.innerHTML = "";
-  DIAS.forEach((d,i)=>{
-    const n=i+1, data=dayData(n);
-    const estado = data.done ? "Concluído" : (n===atual && done<21 ? "Em andamento" : "Não iniciado");
-    const b=document.createElement('button');
-    b.type="button";
-    b.className="day-btn"+(data.done?" done":"")+(n===selected?" active":"")+(n===atual&&done<21?" today":"");
-    b.innerHTML = '<span class="n">'+n+'</span><span class="t">'+d.t+'</span><span class="s">'+estado+'</span>';
-    b.setAttribute('aria-label',"Dia "+n+" — "+d.t+" ("+estado+")");
-    b.addEventListener('click',()=>{ selected=n; state.current=n; save(); render();
-      document.getElementById('dia').scrollIntoView({behavior:'smooth',block:'start'}); });
-    grid.appendChild(b);
-  });
+<nav class="base" aria-label="Seções"><a href="#dia">Dia</a><a href="#caminho">Caminho</a><a href="#progresso">Progresso</a></nav>
 
-  const d = DIAS[selected-1], data = dayData(selected);
-  document.getElementById('dayTag').textContent = "Dia " + selected + " de 21";
-  document.getElementById('dayTitle').textContent = d.t;
-  document.getElementById('dayRef').textContent = d.ref;
-  document.getElementById('dayReflexao').textContent = d.r;
-  document.getElementById('dayMissao').textContent = d.m;
-  document.getElementById('dayTreino').textContent = d.tr;
-  const badge=document.getElementById('dayBadge');
-  badge.textContent = data.done ? "Concluído" : (selected===atual && done<21 ? "Em andamento" : "Não iniciado");
-  badge.className = "badge" + (data.done ? " done" : "");
-
-  document.querySelectorAll('#checks input').forEach(inp=>{
-    inp.checked = !!data[inp.dataset.k];
-    inp.closest('.check').classList.toggle('on', inp.checked);
-  });
-  document.getElementById('tempoTela').value = data.tempo || "";
-  document.getElementById('gastoValor').value = data.valor || "";
-  document.getElementById('nota').value = data.nota || "";
-
-  const btn=document.getElementById('btnDone');
-  btn.textContent = data.done ? "Dia concluído — tocar pra desmarcar" : "Marcar dia concluído";
-  btn.className = "btn" + (data.done ? " done" : "");
-
-  let checks=0,oracao=0,treino=0,gastoTotal=0;
-  const tempos=[];
-  for(let n=1;n<=21;n++){ const x=dayData(n);
-    ['orei','treinei','missao','gasto'].forEach(k=>{ if(x[k]) checks++; });
-    if(x.orei) oracao++; if(x.treinei) treino++;
-    const v=parseFloat(String(x.valor).replace(',','.')); if(!isNaN(v)) gastoTotal+=v;
-    tempos.push(parseTempo(x.tempo));
-  }
-  document.getElementById('rDias').textContent = done;
-  document.getElementById('rStreak').textContent = bestStreak();
-  document.getElementById('rChecks').textContent = checks;
-  document.getElementById('rOracao').textContent = oracao;
-  document.getElementById('rTreino').textContent = treino;
-  document.getElementById('rGasto').textContent = "R$ " + gastoTotal.toFixed(2).replace('.',',');
-
-  const chart=document.getElementById('chart'), chartX=document.getElementById('chartX');
-  const maxT=Math.max(60,...tempos.filter(v=>v!=null));
-  chart.innerHTML=""; chartX.innerHTML="";
-  tempos.forEach((v,i)=>{
-    const col=document.createElement('div');
-    col.className="col"+(v==null?" empty":"");
-    col.title="Dia "+(i+1)+(v==null?": sem registro":": "+fmtTempo(v));
-    const bar=document.createElement('i');
-    bar.style.height=(v==null?2:Math.max(4,v/maxT*100))+"%";
-    col.appendChild(bar); chart.appendChild(col);
-    const x=document.createElement('span'); x.textContent=(i+1)%2===1?(i+1):"";
-    chartX.appendChild(x);
-  });
-  const registrados=tempos.filter(v=>v!=null);
-  document.getElementById('chartNote').textContent = registrados.length
-    ? registrados.length+" de 21 dias com tempo de tela registrado. Média de "+fmtTempo(registrados.reduce((a,b)=>a+b,0)/registrados.length)+" por dia registrado."
-    : "Ainda sem registro de tempo de tela. Anota no dia e o gráfico se desenha sozinho.";
-
-  document.getElementById('reviewText').textContent =
-    done===21 ? "Fechou os 21. Olha pra trás: menos rolagem, mais oração, treino e cabeça no lugar." :
-    done>=14 ? done+" dias fechados. A reta final é onde a maioria para — tu não parou." :
-    done>=7 ? "Uma semana de diário. O que tu escreveu nesses dias já diz mais que qualquer estatística." :
-    done>0 ? "O começo é a parte que ninguém vê. Tu já começou — agora é repetir amanhã." :
-    "Quando fechar os dias, volta aqui. Não pra comemorar número — pra enxergar o que mudou.";
-  document.getElementById('celebrate').classList.toggle('show', done===21);
-  document.getElementById('review').classList.add('show');
-}
-
-document.querySelectorAll('#checks input').forEach(inp=>{
-  inp.addEventListener('change',()=>{
-    dayData(selected)[inp.dataset.k]=inp.checked;
-    save("Salvo neste navegador."); render();
-  });
-});
-[['tempoTela','tempo'],['gastoValor','valor'],['nota','nota']].forEach(([id,k])=>{
-  document.getElementById(id).addEventListener('input',e=>{
-    dayData(selected)[k]=e.target.value; save();
-  });
-  document.getElementById(id).addEventListener('change',()=>{ save("Salvo neste navegador."); render(); });
-});
-document.getElementById('btnDone').addEventListener('click',()=>{
-  const data=dayData(selected);
-  data.done=!data.done;
-  const wasDone=data.done;
-  if(data.done && selected<21){ selected=selected+1; state.current=selected; }
-  save(wasDone ? "Dia concluído. Boa." : "Dia reaberto.");
-  render();
-});
-document.getElementById('btnPrev').addEventListener('click',()=>{
-  if(selected>1){ selected--; state.current=selected; save(); render(); }
-});
-document.getElementById('btnNext').addEventListener('click',()=>{
-  if(selected<21){ selected++; state.current=selected; save(); render(); }
-});
-document.getElementById('btnReset').addEventListener('click',()=>{
-  if(confirm("Recomeçar do zero apaga todos os checks, notas e gastos salvos aqui. Tem certeza?")){
-    state={days:{},current:1}; selected=1; save("Zerado. Bora de novo, um dia por vez."); render();
-    window.scrollTo({top:0,behavior:'smooth'});
-  }
-});
-document.getElementById('btnStart').addEventListener('click',e=>{
-  e.preventDefault();
-  selected=firstOpen(); state.current=selected; save(); render();
-  document.getElementById('dia').scrollIntoView({behavior:'smooth',block:'start'});
-});
-
-render();
-
-const io=new IntersectionObserver(entries=>{
-  entries.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
-},{threshold:.12});
-document.querySelectorAll('.reveal:not(.in)').forEach(el=>io.observe(el));
-</script>
+<p id="aviso" class="aviso" role="status" aria-live="polite"></p>
+<dialog id="pergunta" aria-labelledby="pergunta-titulo">
+  <form method="dialog">
+    <h2 id="pergunta-titulo"></h2>
+    <p id="pergunta-texto"></p>
+    <div class="acoes"><button value="nao" class="botao vazado">Cancelar</button><button id="pergunta-sim" value="sim" class="botao"></button></div>
+  </form>
+</dialog>
+<noscript><p class="folha">O diário precisa de JavaScript para guardar os registros neste navegador.</p></noscript>
+<script src="dias.js"></script>
+<script src="diario.js"></script>
+<script src="app.js"></script>
 </body>
 </html>
