@@ -1,0 +1,13 @@
+{
+  "name": "21-dias-sem-celular",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Diário de 21 dias para voltar a mandar no celular",
+  "scripts": {
+    "test": "node --test \"testes/*.test.js\""
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
