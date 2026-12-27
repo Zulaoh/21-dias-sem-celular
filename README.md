@@ -1,58 +1,73 @@
-# 21 Dias Sem Celular — usar menos o celular, um dia por vez
+# 21 Dias Sem Celular
 
-**A dor real:** o tempo de tela vai comendo o dia sem a gente perceber — abre o celular pra uma coisa rápida e, quando vê, passou um tempão rolando feed. Este app é um plano simples de 21 dias pra voltar a mandar no celular em vez de ser mandado por ele: cada dia tem uma missão sem celular (que começa leve, com 30 minutos longe da tela, e vai subindo), treino em casa sem equipamento, oração e registro do tempo de tela e do gasto do dia. Sem promessa de milagre: um dia por vez.
+**Um diário de 21 dias para voltar a mandar no celular.** Cada dia tem uma missão longe da tela, um treino em casa, uma leitura e um registro curto. Um dia por vez.
 
-**Quem usaria:** quem percebeu que está passando tempo demais no celular e quer um roteiro pronto, dia a dia, em vez de depender só de força de vontade — incluindo quem quer juntar isso com fé, treino em casa e controle de gastos.
+**[Abrir o diário](https://zulaoh.github.io/21-dias-sem-celular/)**
 
-**Sem login, sem servidor:** o progresso (dias concluídos, sequência, checks, tempo de tela e gastos) fica salvo **no próprio navegador** (localStorage), no seu aparelho. Não precisa criar conta e nenhum dado seu é enviado pra servidor nenhum. A contrapartida honesta: se limpar os dados do navegador ou trocar de aparelho, o progresso não acompanha.
+![Marcar a missão, anotar o tempo de tela, concluir o dia e ver o progresso](docs/demo.gif)
+
+## Para quem é
+
+Para quem abre o celular para uma coisa rápida e, quando vê, passou uma hora. O plano começa leve, com 30 minutos longe da tela ao acordar, e vai até um dia inteiro só com o essencial. Fé e treino fazem parte dele.
+
+Não há promessa de resultado. Se escorregar um dia, volta no seguinte.
+
+| Computador | Celular |
+| --- | --- |
+| ![O dia 12 aberto no computador](docs/desktop.png) | ![O mesmo dia no celular](docs/celular.png) |
 
 ## Como usar
 
-1. Abra o app no navegador do celular ou do computador (ou baixe o repositório e abra o `index.html`).
-2. Veja o dia atual na tela inicial e faça a missão sem celular, o treino e a oração do dia.
-3. Marque os checkboxes (orei, treinei, missão feita, registrei o gasto) e anote seu tempo de tela e o gasto do dia.
-4. Toque em **"Marcar dia concluído"** e volte amanhã — o app avança pro próximo dia e guarda sua sequência.
-5. Na tela de revisão, acompanhe dias concluídos, maior sequência e total de gastos registrados.
+1. Abra o diário e leia a missão do dia.
+2. Marque o que fez e anote o tempo de tela, o gasto e uma nota curta.
+3. Toque em **Concluir o dia**. O próximo se abre sozinho.
+4. Em **Progresso**, veja os hábitos dos 21 dias e se o tempo de tela está caindo de uma semana para a outra.
 
-Se escorregar um dia, não desiste do plano: volta no dia seguinte. Constância vale mais que perfeição.
+O tempo de tela pode ser escrito como `2h30`, `2:30`, `45min` ou `1,5h`.
 
----
+## Teus registros
 
-Versão web do planner **"21 Dias Sem Celular — Fé, Treino e Foco"**, feita pra abrir no celular ou no computador e marcar o progresso dia a dia.
+Ficam só no teu navegador, sem conta e sem servidor. As fontes e fotos vêm do próprio site, então a página não chama serviços de fora.
 
-## O que tem no app
+Limpar os dados do navegador apaga o diário. Por isso existe **Exportar**: ele gera um arquivo `.json` que o botão **Importar** lê em outro aparelho. Importar e recomeçar pedem confirmação e têm um botão de desfazer logo depois. Quem já usava a versão anterior continua de onde parou.
 
-- **Tela inicial** com o dia atual, barra de progresso dos 21 dias e sequência (streak)
-- **Grade dos 21 dias** clicável, com os dias concluídos marcados
-- **Cada dia** com:
-  - Título direto e frase do dia
-  - Referência bíblica + reflexão curta e original
-  - Missão sem celular progressiva (começa com 30 minutos longe da tela e sobe até um dia só no essencial)
-  - Treino em casa leve, sem equipamento
-  - Checkboxes: orei, treinei, missão feita, registrei o gasto
-  - Campo de tempo de tela, gasto do dia e nota livre
-- **Botão de marcar dia concluído**, com avanço automático pro próximo dia
-- **Tela de revisão** com dias concluídos, maior sequência, dias de oração/treino e total de gastos registrados
-- Tudo salvo em **localStorage** — teus dados ficam só no teu navegador, sem conta e sem servidor
-
-## Rodar local
-
-Não precisa instalar nada. É um arquivo estático único:
+## Rodar no seu computador
 
 ```bash
 git clone https://github.com/Zulaoh/21-dias-sem-celular.git
 ```
 
-Depois é só abrir o `index.html` no navegador. Pra servir localmente:
+Depois é só abrir o `index.html`. Não precisa instalar nada.
+
+## Estrutura
+
+| Arquivo | Papel |
+| --- | --- |
+| `dias.js` | O conteúdo dos 21 dias |
+| `diario.js` | Validação, tempo de tela, sequências e exportação |
+| `app.js` | A página |
+| `estilo.css` | Aparência, com tema claro e escuro |
+
+## Testes
+
+Com [Node.js](https://nodejs.org/) 22 ou mais novo:
 
 ```bash
-python3 -m http.server 8000
+npm test
 ```
 
-E acessar `http://localhost:8000`.
+Cobre a leitura dos dados da versão anterior, a ida e volta da exportação, arquivos inválidos, os formatos de tempo e as sequências.
 
-## Tecnologia
+## Próximos passos
 
-- HTML, CSS e JavaScript puros (sem framework, sem build)
-- `localStorage` pra persistência local
-- Layout responsivo, pensado primeiro pro celular
+- Abrir sem internet, instalado na tela inicial.
+- Lembrete diário opcional.
+- Ler as notas dos 21 dias em uma página só, para imprimir.
+
+## Contribuir
+
+Ideias e problemas são bem-vindos nas [issues](https://github.com/Zulaoh/21-dias-sem-celular/issues/new). Não cole tuas notas pessoais lá: a página é pública.
+
+## Direitos
+
+Este repositório ainda não tem uma licença de código aberto. O código está aqui para leitura, e o conteúdo dos dias faz parte do planner do autor. As fontes DM Serif Display e Manrope seguem a [SIL Open Font License](fontes/), e as fotos são do [Unsplash](https://unsplash.com/license).
