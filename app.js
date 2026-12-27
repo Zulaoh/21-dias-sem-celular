@@ -49,23 +49,8 @@ function abrir(n, rolar) {
 }
 
 function desenhar() {
-  const r = resumo(estado);
-  const situacao = (n) => (estado.days[n]?.done ? "concluído" : temRegistro(estado.days[n]) ? "com registro" : "em aberto");
   const comecou = Object.values(estado.days).some(temRegistro);
   document.documentElement.classList.toggle("comecou", comecou);
-
-  // Trilha: os 21 dias sempre à mão.
-  $("trilha").replaceChildren(...DIAS.map((d, i) => {
-    const n = i + 1;
-    const botao = cria("button", { type: "button", textContent: n, className: estado.days[n]?.done ? "feito" : temRegistro(estado.days[n]) ? "parcial" : "" });
-    botao.setAttribute("aria-label", `Dia ${n}, ${d.t}, ${situacao(n)}`);
-    if (n === aberto) botao.setAttribute("aria-current", "true");
-    botao.onclick = () => { abrir(n); $("trilha").children[i].firstChild.focus({ preventScroll: true }); };
-    return cria("li", {}, botao);
-  }));
-  const marcado = $("trilha").children[aberto - 1];
-  $("trilha").scrollTo({ left: marcado.offsetLeft - ($("trilha").clientWidth - marcado.clientWidth) / 2, behavior: calmo.matches ? "auto" : "smooth" });
-  $("placar").textContent = r.concluidos ? `${r.concluidos} de 21 concluídos, sequência de ${dias(r.sequencia)}` : "Nenhum dia concluído ainda";
 
   // O dia
   const d = DIAS[aberto - 1];
@@ -85,6 +70,27 @@ function desenhar() {
   $("concluir").classList.toggle("vazado", registro.done);
   $("voltar").disabled = aberto === 1;
   $("avancar").disabled = aberto === TOTAL;
+
+  desenharMapa();
+}
+
+/** Tudo que resume os registros. Não mexe nos campos, então pode rodar enquanto a pessoa escreve. */
+function desenharMapa() {
+  const r = resumo(estado);
+  const situacao = (n) => (estado.days[n]?.done ? "concluído" : temRegistro(estado.days[n]) ? "com registro" : "em aberto");
+
+  // Trilha: os 21 dias sempre à mão.
+  $("trilha").replaceChildren(...DIAS.map((d, i) => {
+    const n = i + 1;
+    const botao = cria("button", { type: "button", textContent: n, className: estado.days[n]?.done ? "feito" : temRegistro(estado.days[n]) ? "parcial" : "" });
+    botao.setAttribute("aria-label", `Dia ${n}, ${d.t}, ${situacao(n)}`);
+    if (n === aberto) botao.setAttribute("aria-current", "true");
+    botao.onclick = () => { abrir(n); $("trilha").children[i].firstChild.focus({ preventScroll: true }); };
+    return cria("li", {}, botao);
+  }));
+  const marcado = $("trilha").children[aberto - 1];
+  $("trilha").scrollTo({ left: marcado.offsetLeft - ($("trilha").clientWidth - marcado.clientWidth) / 2, behavior: calmo.matches ? "auto" : "smooth" });
+  $("placar").textContent = r.concluidos ? `${r.concluidos} de 21 concluídos, sequência de ${dias(r.sequencia)}` : "Nenhum dia concluído ainda";
 
   // As três semanas
   $("semanas").replaceChildren(...[0, 7, 14].map((inicio, s) => cria("div", {}, cria("h3", { textContent: `Semana ${s + 1}` }), cria("ol", { start: inicio + 1 }, ...DIAS.slice(inicio, inicio + 7).map((item, i) => {
@@ -145,10 +151,11 @@ function conferirTempo() {
   $("tempo").setAttribute("aria-invalid", String(ruim));
 }
 
-for (const campo of document.querySelectorAll("#checks input")) campo.onchange = () => { dia(estado, aberto)[campo.dataset.k] = campo.checked; salvar("Salvo neste navegador."); desenhar(); };
+for (const campo of document.querySelectorAll("#checks input")) campo.onchange = () => { dia(estado, aberto)[campo.dataset.k] = campo.checked; salvar("Salvo neste navegador."); desenharMapa(); };
 for (const [id, k] of [["tempo", "tempo"], ["valor", "valor"], ["nota", "nota"]]) {
-  $(id).oninput = (e) => { dia(estado, aberto)[k] = e.target.value; salvar(); };
-  $(id).onchange = () => { salvar("Salvo neste navegador."); desenhar(); };
+  $(id).oninput = (e) => { dia(estado, aberto)[k] = e.target.value; salvar(); conferirTempo(); desenharMapa(); };
+  // Só o aviso: redesenhar aqui troca os botões no meio do toque que tirou o foco do campo, e o toque se perde.
+  $(id).onchange = () => salvar("Salvo neste navegador.");
 }
 $("concluir").onclick = () => {
   const registro = dia(estado, aberto);
@@ -204,6 +211,11 @@ $("tema").onclick = () => {
   try { localStorage.setItem("21dias-tema", raiz.dataset.tema); } catch { /* vale só nesta visita */ }
 };
 try { raiz.dataset.tema = localStorage.getItem("21dias-tema") ?? ""; } catch { /* segue o sistema */ }
+
+// Abrindo direto do disco não há service worker, e o diário já está no aparelho.
+if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+  navigator.serviceWorker.register("sw.js").then(() => navigator.serviceWorker.ready).then(() => { $("offline").hidden = false; }, () => { /* segue só com internet */ });
+}
 
 const hoje = new Date();
 $("frase").textContent = FRASES[Math.floor((hoje - new Date(hoje.getFullYear(), 0, 0)) / 864e5) % FRASES.length];

@@ -1,13 +1,19 @@
 {
   "name": "21-dias-sem-celular",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "private": true,
   "type": "module",
   "description": "Diário de 21 dias para voltar a mandar no celular",
   "scripts": {
-    "test": "node --test \"testes/*.test.js\""
+    "test": "node --test \"testes/*.test.js\"",
+    "test:navegador": "playwright test"
   },
   "engines": {
     "node": ">=22"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1",
+    "http-server": "^14.1.1"
   }
 }

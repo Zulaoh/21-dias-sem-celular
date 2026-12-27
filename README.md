@@ -31,6 +31,15 @@ Ficam só no teu navegador, sem conta e sem servidor. As fontes e fotos vêm do 
 
 Limpar os dados do navegador apaga o diário. Por isso existe **Exportar**: ele gera um arquivo `.json` que o botão **Importar** lê em outro aparelho. Importar e recomeçar pedem confirmação e têm um botão de desfazer logo depois. Quem já usava a versão anterior continua de onde parou.
 
+## Sem internet
+
+Depois da primeira visita, o diário abre sem conexão. Para ter o ícone na tela inicial:
+
+- **Android:** menu do navegador, **Adicionar à tela inicial** ou **Instalar app**.
+- **iPhone:** botão de compartilhar do Safari, **Adicionar à Tela de Início**. O iOS separa os dados do ícone dos dados do Safari, então o diário começa vazio ali. Exporte no Safari e importe pelo ícone.
+
+Com internet, a versão mais nova do site é sempre usada.
+
 ## Rodar no seu computador
 
 ```bash
@@ -47,6 +56,7 @@ Depois é só abrir o `index.html`. Não precisa instalar nada.
 | `diario.js` | Validação, tempo de tela, sequências e exportação |
 | `app.js` | A página |
 | `estilo.css` | Aparência, com tema claro e escuro |
+| `sw.js`, `manifest.webmanifest` | Abrir sem internet e pela tela inicial |
 
 ## Testes
 
@@ -56,11 +66,18 @@ Com [Node.js](https://nodejs.org/) 22 ou mais novo:
 npm test
 ```
 
-Cobre a leitura dos dados da versão anterior, a ida e volta da exportação, arquivos inválidos, os formatos de tempo e as sequências.
+Para testar a página no Chromium, no Firefox e no WebKit (o motor do Safari):
+
+```bash
+npm install
+npx playwright install
+npm run test:navegador
+```
+
+O primeiro comando cobre a leitura dos dados da versão anterior, a ida e volta da exportação, arquivos inválidos, os formatos de tempo e as sequências. O segundo usa o diário como uma pessoa usaria, desliga o servidor para conferir o modo sem internet e procura problemas de acessibilidade nos dois temas.
 
 ## Próximos passos
 
-- Abrir sem internet, instalado na tela inicial.
 - Lembrete diário opcional.
 - Ler as notas dos 21 dias em uma página só, para imprimir.
 

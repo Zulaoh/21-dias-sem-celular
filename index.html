@@ -6,7 +6,11 @@
 <title>21 dias sem celular</title>
 <meta name="description" content="Um diário de 21 dias pra voltar a mandar no celular: fé, treino em casa, foco e registro simples. Um dia por vez.">
 <meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f5f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171a15" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icones/apple.png">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="estilo.css">
 </head>
 <body>
@@ -106,6 +110,7 @@
     <div>
       <h2 id="registros-titulo">Teus registros são teus</h2>
       <p>Ficam só neste navegador. Limpar os dados dele apaga o diário, então exporta uma cópia de vez em quando. O mesmo arquivo leva tudo pra outro aparelho.</p>
+      <p id="offline" hidden>O diário já abre sem internet. Pra ter o ícone na tela inicial do celular, usa o menu do navegador. No iPhone, o ícone começa com o diário vazio: exporta antes e importa por lá.</p>
       <div class="acoes">
         <button type="button" id="exportar" class="botao">Exportar</button>
         <button type="button" id="importar" class="botao vazado">Importar</button>
