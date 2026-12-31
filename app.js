@@ -5,9 +5,11 @@ const dias = (n) => (n === 1 ? "1 dia" : n + " dias");
 const calmo = matchMedia("(prefers-reduced-motion: reduce)");
 
 let estado = carregar();
-let aberto = estado.current;
+let aberto = proximo(estado);
 let anterior = null;
 
+/** Onde o diário abre: se o último dia visto já foi concluído, no seguinte. */
+function proximo({ current, days }) { return days[current]?.done && current < TOTAL ? current + 1 : current; }
 function carregar() {
   let bruto = null;
   try {
@@ -68,6 +70,7 @@ function desenhar() {
   conferirTempo();
   $("concluir").textContent = registro.done ? "Reabrir este dia" : "Concluir o dia";
   $("concluir").classList.toggle("vazado", registro.done);
+  $("feito").hidden = !registro.done || aberto === TOTAL;
   $("voltar").disabled = aberto === 1;
   $("avancar").disabled = aberto === TOTAL;
 
@@ -92,8 +95,10 @@ function desenharMapa() {
   $("trilha").scrollTo({ left: marcado.offsetLeft - ($("trilha").clientWidth - marcado.clientWidth) / 2, behavior: calmo.matches ? "auto" : "smooth" });
   $("placar").textContent = r.concluidos ? `${r.concluidos} de 21 concluídos, sequência de ${dias(r.sequencia)}` : "Nenhum dia concluído ainda";
 
-  // As três semanas
-  $("semanas").replaceChildren(...[0, 7, 14].map((inicio, s) => cria("div", {}, cria("h3", { textContent: `Semana ${s + 1}` }), cria("ol", { start: inicio + 1 }, ...DIAS.slice(inicio, inicio + 7).map((item, i) => {
+  // As três semanas. No celular, só a do dia aberto começa expandida.
+  const antes = [...$("semanas").children].map((semana) => semana.open);
+  const larga = matchMedia("(min-width: 56rem)").matches;
+  $("semanas").replaceChildren(...[0, 7, 14].map((inicio, s) => cria("details", { open: larga || antes[s] || Math.ceil(aberto / 7) === s + 1 }, cria("summary", {}, cria("h3", { textContent: `Semana ${s + 1}` })), cria("ol", { start: inicio + 1 }, ...DIAS.slice(inicio, inicio + 7).map((item, i) => {
     const n = inicio + i + 1;
     const botao = cria("button", { type: "button" }, cria("span", { className: "n", textContent: n }), cria("span", { textContent: item.t }), cria("small", { textContent: situacao(n) === "em aberto" ? "" : situacao(n) }));
     botao.onclick = () => abrir(n, true);
@@ -160,8 +165,8 @@ for (const [id, k] of [["tempo", "tempo"], ["valor", "valor"], ["nota", "nota"]]
 $("concluir").onclick = () => {
   const registro = dia(estado, aberto);
   registro.done = !registro.done;
-  if (registro.done && aberto < TOTAL) { abrir(aberto + 1, true); avisar(`Dia ${aberto - 1} concluído. Este é o próximo.`); }
-  else { salvar(registro.done ? "Dia 21 concluído. Tu terminou." : "Dia reaberto."); desenhar(); }
+  salvar(!registro.done ? "Dia reaberto." : aberto === TOTAL ? "Dia 21 concluído. Tu terminou." : `Dia ${aberto} concluído. Até amanhã.`);
+  desenhar();
 };
 $("voltar").onclick = () => abrir(aberto - 1, true);
 $("avancar").onclick = () => abrir(aberto + 1, true);
@@ -216,6 +221,11 @@ try { raiz.dataset.tema = localStorage.getItem("21dias-tema") ?? ""; } catch { /
 if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
   navigator.serviceWorker.register("sw.js").then(() => navigator.serviceWorker.ready).then(() => { $("offline").hidden = false; }, () => { /* segue só com internet */ });
 }
+
+// Os 21 dias em papel. Só aparece na impressão.
+$("papel").replaceChildren(cria("h1", { textContent: "21 dias sem celular" }), cria("p", { textContent: "Um dia por vez. Marca o que fez e anota o tempo de tela. O celular pode ficar em outro cômodo." }),
+  ...DIAS.map((d, i) => cria("article", {}, cria("h2", { textContent: `${i + 1}. ${d.t}` }), cria("p", { textContent: `${d.ref}. ${d.m}` }), cria("p", { textContent: `Treino: ${d.tr}` }), cria("p", { className: "marcar", textContent: "☐ Palavra   ☐ Treino   ☐ Missão   ☐ Gasto   Tela: ________   Nota: ______________________________" }))));
+for (const botao of document.querySelectorAll(".imprimir")) botao.onclick = () => print();
 
 const hoje = new Date();
 $("frase").textContent = FRASES[Math.floor((hoje - new Date(hoje.getFullYear(), 0, 0)) / 864e5) % FRASES.length];

@@ -20,12 +20,14 @@ const test = base.extend({
 });
 
 test("registra o dia, conclui e continua depois de recarregar", async ({ page, site }) => {
-  await page.getByRole("button", { name: "Começar minha jornada" }).click();
+  await page.getByRole("button", { name: "Ver o primeiro dia" }).click();
   await page.getByLabel("Missão feita").check();
   await page.getByLabel("Tempo de tela hoje").fill("2h30");
   await page.getByRole("button", { name: "Concluir o dia" }).click();
-  await expect(page.locator("#numero")).toHaveText("Dia 2 de 21");
+  await expect(page.locator("#numero")).toHaveText("Dia 1 de 21");
+  await expect(page.locator("#feito")).toBeVisible();
   await page.goto(site.url);
+  await expect(page.locator("#numero")).toHaveText("Dia 2 de 21");
   await expect(page.locator("#fato-dias")).toHaveText("1");
   await expect(page.locator("#fato-tela")).toHaveText("2h30");
 });
@@ -70,6 +72,25 @@ test("abre e salva com o servidor desligado", async ({ page, site }) => {
   });
   expect(fontes).toBeGreaterThan(0);
   expect(foto).toBeGreaterThan(0);
+});
+
+test("continua os registros da versão anterior", async ({ page, site }) => {
+  const dia = { orei: true, treinei: false, missao: true, gasto: false, tempo: "2h", valor: "", nota: "antiga", done: true };
+  await page.evaluate((d) => localStorage.setItem("21dias-sem-celular-v1", JSON.stringify({ days: { 1: d, 2: d, 3: { ...d, done: false } }, current: 3 })), dia);
+  await page.reload();
+  await expect(page.locator("#numero")).toHaveText("Dia 3 de 21");
+  await expect(page.getByLabel("Observações do dia")).toHaveValue("antiga");
+  await expect(page.locator("#fato-dias")).toHaveText("2");
+});
+
+test("imprime os 21 dias e só eles", async ({ page, site }) => {
+  await page.evaluate(() => { window.print = () => { window.imprimiu = true; }; });
+  await page.locator("#sobre .imprimir").click();
+  expect(await page.evaluate(() => window.imprimiu)).toBe(true);
+  await page.emulateMedia({ media: "print" });
+  await expect(page.locator("#papel article")).toHaveCount(21);
+  await expect(page.locator("#papel article").last()).toBeVisible();
+  await expect(page.locator("main")).toBeHidden();
 });
 
 for (const colorScheme of ["light", "dark"]) {

@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>21 dias sem celular</title>
-<meta name="description" content="Um diário de 21 dias pra voltar a mandar no celular: fé, treino em casa, foco e registro simples. Um dia por vez.">
+<meta name="description" content="Um estudo de desenvolvimento web e de hábitos: um diário de 21 dias para usar menos o celular, que também sai impresso em papel.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#f5f3ec" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#171a15" media="(prefers-color-scheme: dark)">
@@ -25,7 +25,7 @@
   <div>
     <h1>21 dias sem celular</h1>
     <p>Não é largar o celular pra sempre. É voltar a mandar nele, um dia por vez.</p>
-    <button type="button" id="comecar" class="botao">Começar minha jornada</button>
+    <div class="acoes"><button type="button" id="comecar" class="botao">Ver o primeiro dia</button><button type="button" class="botao vazado imprimir">Imprimir em papel</button></div>
   </div>
   <img src="fotos/livros.webp" width="1100" height="880" alt="Estantes de livros em luz natural" fetchpriority="high">
 </section>
@@ -66,6 +66,7 @@
         <button type="button" id="voltar" class="botao vazado">Anterior</button>
         <button type="button" id="avancar" class="botao vazado">Próximo</button>
       </div>
+      <p id="feito" hidden>Por hoje é só. Pode fechar o diário: ele abre no próximo dia quando tu voltar.</p>
     </form>
   </section>
 
@@ -120,7 +121,17 @@
     </div>
     <img src="fotos/caderno.webp" width="900" height="600" alt="Caderno aberto com anotações à mão sobre mesa de madeira" loading="lazy">
   </section>
+
+  <section id="sobre" class="sobre" aria-labelledby="sobre-titulo">
+    <h2 id="sobre-titulo">O que isto é, e o que não é</h2>
+    <p>É um estudo de desenvolvimento web e de hábitos, feito por uma pessoa só. Não é tratamento, não foi testado com um grupo e não promete resultado. O número 21 organiza o plano: não é um prazo provado para criar um hábito.</p>
+    <p>Um diário no celular para largar o celular é uma contradição. Por isso ele não manda notificação, não tem ranking e pede para ser fechado quando o dia termina. Se a tela atrapalha, imprime os 21 dias e usa uma caneta.</p>
+    <p>Se o uso do celular está atrapalhando teu sono, teu trabalho ou tuas relações, conversa com um profissional de saúde.</p>
+    <button type="button" class="botao vazado imprimir">Imprimir em papel</button>
+  </section>
 </main>
+
+<section id="papel" class="papel" aria-hidden="true"></section>
 
 <footer class="folha rodape">
   <p>Feito pelo Douglas, em Maringá, PR. Fotos: Unsplash.</p>

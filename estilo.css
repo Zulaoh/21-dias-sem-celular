@@ -110,7 +110,11 @@ textarea { resize: vertical; }
 .frase { padding-block: var(--space-xl); border-block: var(--hair); font-size: var(--text-section); line-height: 1.2; color: var(--color-deep); }
 #caminho, #progresso, .guardar { padding-top: var(--space-2xl); }
 .semanas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-xl); margin-top: var(--space-lg); }
-.semanas h3 { padding-bottom: var(--space-xs); }
+.semanas summary { display: flex; align-items: center; justify-content: space-between; min-height: 44px; cursor: pointer; list-style: none; }
+.semanas summary::-webkit-details-marker { display: none; }
+.semanas summary::after { content: ""; width: 9px; height: 9px; margin-right: var(--space-2xs); border: solid var(--color-control); border-width: 0 2px 2px 0; rotate: 45deg; }
+.semanas [open] summary::after { rotate: 225deg; }
+.semanas summary:hover { color: var(--color-moss); }
 .semanas button { display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; align-items: baseline; gap: var(--space-xs); width: 100%; min-height: 48px; padding: var(--space-sm) 0; border: 0; border-top: var(--hair); background: none; text-align: left; font-weight: 400; font-size: 1rem; }
 .semanas button:hover { color: var(--color-moss); }
 .semanas .n { font: 400 var(--text-lg)/1 var(--font-display); }
@@ -146,6 +150,11 @@ textarea { resize: vertical; }
 .guardar { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: var(--space-2xl); align-items: center; }
 .guardar p { margin-block: var(--space-sm) var(--space-lg); max-width: 54ch; }
 .guardar img { width: 100%; aspect-ratio: 3 / 2; }
+#feito { font-weight: 600; color: var(--color-moss); }
+.sobre { padding-top: var(--space-2xl); }
+.sobre p { max-width: 66ch; margin-top: var(--space-sm); }
+.sobre .botao { margin-top: var(--space-lg); }
+.papel { display: none; }
 .rodape { display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-lg); margin-top: var(--space-2xl); padding-block: var(--space-lg); font-size: var(--text-sm); color: var(--color-muted); }
 .rodape p { flex: 1 1 280px; }
 .base { display: none; }
@@ -161,7 +170,8 @@ dialog .acoes { justify-content: flex-end; }
 @media (max-width: 56rem) {
   .dia, .paineis, .guardar { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
   #placar { display: none; }
-  .semanas { grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); }
+  .semanas { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .semanas details { border-top: var(--hair); }
 }
 @media (max-width: 40rem) {
   .abertura { grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); padding-block: 0 var(--space-lg); }
@@ -179,4 +189,15 @@ dialog .acoes { justify-content: flex-end; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+@media print {
+  @page { margin: 14mm; }
+  :root { color-scheme: light !important; }
+  body { background: none; font-size: 10pt; line-height: 1.4; }
+  body > :not(.papel) { display: none !important; }
+  .papel { display: block; color: black; }
+  .papel h1 { font-size: 24pt; }
+  .papel h2 { font-size: 13pt; }
+  .papel article { break-inside: avoid; margin-top: 5mm; padding-top: 3mm; border-top: 1px solid var(--color-control); }
+  .papel .marcar { margin-top: 2mm; white-space: pre-wrap; }
 }

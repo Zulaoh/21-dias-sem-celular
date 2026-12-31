@@ -1,9 +1,9 @@
 {
   "name": "21-dias-sem-celular",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "private": true,
   "type": "module",
-  "description": "Diário de 21 dias para voltar a mandar no celular",
+  "description": "Estudo de desenvolvimento web e de hábitos: um diário de 21 dias, na tela ou em papel",
   "scripts": {
     "test": "node --test \"testes/*.test.js\"",
     "test:navegador": "playwright test"
